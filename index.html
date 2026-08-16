@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare your take-home pay under New Zealand's current tax system against The Opportunities Party's proposed Tax Reset, line by line.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Tax Reset Ledger">
+<meta property="og:description" content="Compare your take-home pay under New Zealand's current tax system against The Opportunities Party's proposed Tax Reset, line by line.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#129518;</text></svg>">
+<title>Tax Reset Ledger</title>
+<style>
+:root{
+	--bg:#F1F4F2; --surface:#FFFFFF; --surface-2:#E8EDEA; --surface-3:#DCE4E0;
+	--ink:#161F1C; --ink-2:#44514C; --muted:#6D7B76; --rule:#D3DBD7;
+	--series-a:#2D6E9E; --series-a-soft:rgba(45,110,158,.13);
+	--series-b:#C4741C; --series-b-soft:rgba(196,116,28,.15);
+	--gain:#2E7D5B; --loss:#B3453A;
+	--focus:#2D6E9E;
+	--display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+	--ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+	--num:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+	--shadow:0 1px 2px rgba(22,31,28,.06),0 8px 24px rgba(22,31,28,.05);
+}
+@media (prefers-color-scheme:dark){
+	:root:not([data-theme="light"]){
+		--bg:#121816; --surface:#1A211F; --surface-2:#232B29; --surface-3:#2C3532;
+		--ink:#E7EDEA; --ink-2:#B4C0BB; --muted:#8B9994; --rule:#2E3935;
+		--series-a:#74AAD0; --series-a-soft:rgba(116,170,208,.16);
+		--series-b:#E0A05A; --series-b-soft:rgba(224,160,90,.16);
+		--gain:#57B98D; --loss:#E0776A;
+		--focus:#74AAD0;
+		--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+	}
+}
+:root[data-theme="dark"]{
+	--bg:#121816; --surface:#1A211F; --surface-2:#232B29; --surface-3:#2C3532;
+	--ink:#E7EDEA; --ink-2:#B4C0BB; --muted:#8B9994; --rule:#2E3935;
+	--series-a:#74AAD0; --series-a-soft:rgba(116,170,208,.16);
+	--series-b:#E0A05A; --series-b-soft:rgba(224,160,90,.16);
+	--gain:#57B98D; --loss:#E0776A;
+	--focus:#74AAD0;
+	--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+	background:var(--bg); color:var(--ink); font-family:var(--ui);
+	font-size:15px; line-height:1.55; margin:0;
+	-webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:3px}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px 72px}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--rule); padding:44px 0 26px; margin-bottom:30px}
+.eyebrow{
+	font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+	color:var(--muted); font-weight:600; margin:0 0 12px
+}
+h1{
+	font-family:var(--display); font-weight:600; font-size:clamp(32px,5.4vw,52px);
+	line-height:1.06; letter-spacing:-.015em; margin:0 0 14px; text-wrap:balance
+}
+.standfirst{
+	margin:0; max-width:64ch; color:var(--ink-2); font-size:16.5px;
+	text-wrap:pretty
+}
+
+/* ---------- layout ---------- */
+.grid{display:grid; grid-template-columns:352px minmax(0,1fr); gap:34px; align-items:start}
+@media (max-width:940px){ .grid{grid-template-columns:1fr; gap:26px} }
+
+.panel{
+	background:var(--surface); border:1px solid var(--rule); border-radius:10px;
+	box-shadow:var(--shadow)
+}
+.controls{position:sticky; top:18px; padding:22px; display:flex; flex-direction:column; gap:22px}
+@media (max-width:940px){ .controls{position:static} }
+
+fieldset{border:0; padding:0; margin:0; display:flex; flex-direction:column; gap:12px}
+legend{
+	font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:700;
+	color:var(--muted); padding:0 0 10px; width:100%; border-bottom:1px solid var(--rule); margin-bottom:4px
+}
+label{display:block; font-size:13.5px; color:var(--ink-2); font-weight:500; margin-bottom:5px}
+.field{display:flex; flex-direction:column}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+input[type=number],select{
+	width:100%; font-family:var(--num); font-size:15px; color:var(--ink);
+	background:var(--surface-2); border:1px solid var(--rule); border-radius:7px;
+	padding:9px 11px; appearance:none
+}
+select{font-family:var(--ui)}
+input[type=number]:hover,select:hover{border-color:var(--muted)}
+.money{position:relative}
+.money input{padding-left:26px}
+.money::before{
+	content:"$"; position:absolute; left:11px; top:50%; transform:translateY(-50%);
+	color:var(--muted); font-family:var(--num); font-size:14px; pointer-events:none
+}
+.check{display:flex; align-items:flex-start; gap:9px; font-size:13.5px; color:var(--ink-2); cursor:pointer; margin:0}
+.check input{margin:3px 0 0; accent-color:var(--focus); width:15px; height:15px; flex:none}
+.hint{font-size:12px; color:var(--muted); margin:4px 0 0; line-height:1.4}
+
+/* ---------- verdict ---------- */
+.verdict{padding:26px 28px; display:flex; flex-wrap:wrap; gap:26px; align-items:baseline; margin-bottom:22px}
+.verdict-main{flex:1 1 260px; min-width:0}
+.verdict-label{font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0 0 6px}
+.hero-number{
+	font-family:var(--num); font-size:clamp(38px,6.4vw,58px); font-weight:600;
+	line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin:0
+}
+.hero-number.up{color:var(--gain)} .hero-number.down{color:var(--loss)}
+.verdict-sub{margin:9px 0 0; color:var(--ink-2); font-size:14.5px}
+.warn{
+	flex:1 1 100%; margin:16px 0 0; padding:12px 16px; border-radius:8px;
+	background:var(--surface-2); border-left:3px solid var(--series-b);
+	font-size:13.5px; color:var(--ink-2); line-height:1.5
+}
+.warn strong{color:var(--ink)}
+.warn-more{margin:10px 0 0}
+.verdict-aside{
+	flex:0 0 auto; border-left:1px solid var(--rule); padding-left:26px;
+	display:flex; gap:26px
+}
+@media (max-width:560px){ .verdict-aside{border-left:0; padding-left:0; border-top:1px solid var(--rule); padding-top:16px; width:100%} }
+.stat-k{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 4px}
+.stat-v{font-family:var(--num); font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; margin:0}
+
+/* ---------- ledger ---------- */
+section.block{margin-bottom:22px; padding:24px 26px; overflow:hidden}
+h2{
+	font-family:var(--display); font-size:23px; font-weight:600; letter-spacing:-.01em;
+	margin:0 0 4px
+}
+.block-note{margin:0 0 18px; color:var(--muted); font-size:13.5px; max-width:62ch}
+.tablescroll{overflow-x:auto; margin:0 -26px; padding:0 26px}
+table{border-collapse:collapse; width:100%; min-width:520px; font-variant-numeric:tabular-nums}
+th,td{text-align:right; padding:9px 12px; border-bottom:1px solid var(--rule); font-size:14px}
+th:first-child,td:first-child{text-align:left; padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead th{
+	font-size:11px; letter-spacing:.11em; text-transform:uppercase; color:var(--muted);
+	font-weight:700; border-bottom-width:1.5px; white-space:nowrap
+}
+tbody td:not(:first-child){font-family:var(--num)}
+.swatch{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:7px; vertical-align:baseline}
+.sw-a{background:var(--series-a)} .sw-b{background:var(--series-b)}
+tr.sub td:first-child{padding-left:16px; color:var(--ink-2)}
+tr.total td{
+	border-top:1.5px solid var(--ink); border-bottom:0; font-weight:700; font-size:15.5px;
+	padding-top:12px
+}
+tr.spacer td{border:0; height:9px; padding:0}
+.grouphead td{
+	font-size:11px; letter-spacing:.11em; text-transform:uppercase; color:var(--muted);
+	font-weight:700; border-bottom:0; padding-bottom:2px; padding-top:14px
+}
+.delta.up{color:var(--gain)} .delta.down{color:var(--loss)}
+.zero{color:var(--muted)}
+
+/* ---------- reality check ---------- */
+.rc-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0; margin:4px 0 0}
+.rc-cell{padding:16px 22px 16px 0; border-right:1px solid var(--rule)}
+.rc-cell:last-child{border-right:0}
+@media (max-width:700px){
+	.rc-cell{border-right:0; border-bottom:1px solid var(--rule); padding-right:0}
+	.rc-cell:last-child{border-bottom:0}
+}
+.rc-k{font-size:11.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0 0 7px}
+.rc-v{
+	font-family:var(--num); font-size:29px; font-weight:600; line-height:1.05;
+	font-variant-numeric:tabular-nums; margin:0 0 6px
+}
+.rc-v.up{color:var(--gain)} .rc-v.down{color:var(--loss)}
+.rc-note{margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; max-width:34ch}
+.slider-wrap{
+	margin-top:20px; padding-top:20px; border-top:1px solid var(--rule);
+	display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 20px; align-items:center
+}
+.slider-wrap label{margin:0; grid-column:1/-1}
+input[type=range]{width:100%; accent-color:var(--series-b); height:22px}
+.slider-val{font-family:var(--num); font-size:19px; font-weight:600; white-space:nowrap}
+.anchors{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px}
+.anchor{
+	font:inherit; font-size:12.5px; cursor:pointer; padding:5px 11px; border-radius:999px;
+	border:1px solid var(--rule); background:var(--surface-2); color:var(--ink-2)
+}
+.anchor:hover{border-color:var(--muted); color:var(--ink)}
+
+/* ---------- chart ---------- */
+.legend{display:flex; gap:18px; flex-wrap:wrap; margin:0 0 14px; font-size:13px; color:var(--ink-2)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.chartbox{position:relative}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.tip{
+	position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--rule);
+	border-radius:8px; padding:9px 12px; box-shadow:var(--shadow); font-size:13px;
+	min-width:168px; opacity:0; transition:opacity .12s; z-index:5
+}
+.tip.on{opacity:1}
+.tip-h{font-family:var(--num); font-weight:700; margin:0 0 6px; font-size:13px}
+.tip-r{display:flex; justify-content:space-between; gap:16px; margin:2px 0}
+.tip-r b{font-family:var(--num); font-weight:600; font-variant-numeric:tabular-nums}
+
+/* ---------- notes ---------- */
+details{border-top:1px solid var(--rule); padding:14px 0 0; margin-top:16px}
+summary{cursor:pointer; font-size:13.5px; font-weight:600; color:var(--ink-2)}
+summary::marker{color:var(--muted)}
+.notes{font-size:13.5px; color:var(--ink-2); line-height:1.6}
+.notes ul{padding-left:19px; margin:10px 0} .notes li{margin:6px 0}
+.notes a{color:var(--series-a)}
+.tag{
+	display:inline-block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+	font-weight:700; padding:2px 7px; border-radius:4px; background:var(--surface-3);
+	color:var(--ink-2); margin-left:8px; vertical-align:2px
+}
+.disclaimer{
+	margin-top:26px; padding:16px 20px; border-left:3px solid var(--rule);
+	color:var(--muted); font-size:13px; max-width:78ch
+}
+</style>
+</head>
+<body>
+<noscript>
+<p style="max-width:60ch;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif">
+This calculator needs JavaScript to run. Every figure is computed in your browser &mdash; nothing is sent anywhere.
+</p>
+</noscript>
+
+
+<div class="wrap">
+<header class="masthead">
+	<p class="eyebrow">New Zealand · 2026&ndash;27 tax year</p>
+	<h1>Tax Reset Ledger</h1>
+	<p class="standfirst">What you keep today under the current tax and transfer system, next to what you would keep under The Opportunities Party&rsquo;s Tax Reset &mdash; a Citizen&rsquo;s Income of $19,400, three income tax rates, and a Land Value Tax. Enter your own numbers; every line is shown.</p>
+</header>
+
+<div class="grid">
+
+	<form class="panel controls" id="form" autocomplete="off">
+		<fieldset>
+			<legend>Your household</legend>
+			<div class="field money">
+				<label for="income">Your gross annual income</label>
+				<input type="number" id="income" value="95000" min="0" step="1000">
+			</div>
+			<label class="check"><input type="checkbox" id="hasPartner"> I have a partner or spouse</label>
+			<div class="field money" id="partnerWrap" hidden>
+				<label for="partnerIncome">Partner&rsquo;s gross annual income</label>
+				<input type="number" id="partnerIncome" value="0" min="0" step="1000">
+			</div>
+			<div class="row2">
+				<div class="field">
+					<label for="kidsA">Children under 1</label>
+					<input type="number" id="kidsA" value="0" min="0" max="10" step="1">
+				</div>
+				<div class="field">
+					<label for="kidsB">Aged 1&ndash;3</label>
+					<input type="number" id="kidsB" value="0" min="0" max="10" step="1">
+				</div>
+			</div>
+			<div class="field">
+				<label for="kidsC">Children aged 4&ndash;18</label>
+				<input type="number" id="kidsC" value="0" min="0" max="10" step="1">
+			</div>
+			<label class="check"><input type="checkbox" id="isSuper"> I am 65 or over and on NZ Super</label>
+			<label class="check"><input type="checkbox" id="isDisabled"> Someone here gets a disability allowance</label>
+		</fieldset>
+
+		<fieldset>
+			<legend>Land</legend>
+			<div class="field">
+				<label for="tenure">Housing</label>
+				<select id="tenure">
+					<option value="rent">Renting</option>
+					<option value="own" selected>Own the home I live in</option>
+					<option value="ownplus">Own home + other property</option>
+				</select>
+			</div>
+			<div class="field money" id="landWrap">
+				<label for="landValue">Land value you own (not buildings)</label>
+				<input type="number" id="landValue" value="600000" min="0" step="25000">
+			</div>
+			<p class="hint">Your council rating notice shows land value separately. Rough guide: about 70% of a standalone house&rsquo;s value is land, 50% for a townhouse, 20% for an apartment.</p>
+			<div class="field">
+				<label for="landZone">Land type</label>
+				<select id="landZone">
+					<option value="urban" selected>Urban &mdash; 1.75%</option>
+					<option value="rural">Rural &mdash; 0.5%</option>
+				</select>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend>KiwiSaver</legend>
+			<label class="check"><input type="checkbox" id="ksOn" checked> Include KiwiSaver in the comparison</label>
+			<p class="hint">Voluntary today, compulsory under the Tax Reset &mdash; and the Tax Reset makes the whole 12% exempt from income tax, which changes the tax you pay, not just what you save.</p>
+			<div class="row2">
+				<div class="field">
+					<label for="ksNowYou">You now</label>
+					<select id="ksNowYou">
+						<option value="0">Not contributing</option>
+						<option value="3">3%</option>
+						<option value="3.5" selected>3.5%</option>
+						<option value="4">4%</option>
+						<option value="6">6%</option>
+						<option value="8">8%</option>
+						<option value="10">10%</option>
+					</select>
+				</div>
+				<div class="field">
+					<label for="ksNowBoss">Employer now</label>
+					<select id="ksNowBoss">
+						<option value="0">None</option>
+						<option value="3">3%</option>
+						<option value="3.5" selected>3.5%</option>
+					</select>
+				</div>
+			</div>
+			<div class="field">
+				<label for="ksTop">Under the Tax Reset, each side pays</label>
+				<select id="ksTop">
+					<option value="0.5">0.5% &mdash; year 1 of the phase-in</option>
+					<option value="1">1% &mdash; year 2</option>
+					<option value="2">2% &mdash; year 4</option>
+					<option value="3">3% &mdash; year 6</option>
+					<option value="4">4% &mdash; year 8</option>
+					<option value="6" selected>6% &mdash; fully phased in</option>
+				</select>
+			</div>
+			<p class="hint">KiwiSaver 2.0 rises 0.5 points a year for employee and employer alike, reaching 6% each after eight years.</p>
+		</fieldset>
+
+		<fieldset>
+			<legend>Payments you get now</legend>
+			<div class="field money">
+				<label for="otherBenefits">Benefits &amp; supplements, per year</label>
+				<input type="number" id="otherBenefits" value="0" min="0" step="500">
+			</div>
+			<p class="hint">Jobseeker, Accommodation Supplement, Sole Parent Support and similar. Working for Families and NZ Super are worked out for you. The Tax Reset replaces all of these.</p>
+		</fieldset>
+
+		<fieldset>
+			<legend>Assumptions</legend>
+			<div class="field">
+				<label for="abateStart">Support abatement starts at</label>
+				<select id="abateStart">
+					<option value="50000" selected>$50,000 household income</option>
+					<option value="62500">$62,500 household income</option>
+					<option value="75000">$75,000 household income</option>
+				</select>
+			</div>
+			<p class="hint">TOP states supports reduce by 10c per extra dollar &ldquo;starting from household income between $50,000 and $75,000&rdquo;. The exact point is not fixed in the policy.</p>
+			<div class="field">
+				<label for="abateMode">And that 10c applies</label>
+				<select id="abateMode">
+					<option value="combined" selected>Once, across all supports</option>
+					<option value="each">Separately to each support</option>
+				</select>
+			</div>
+			<p class="hint">&ldquo;Each type of support will gradually reduce by 10 cents for every extra dollar earnt&rdquo; reads both ways. Applied separately, a household on three supports loses 30c in the dollar, which would work against the policy&rsquo;s own case against poverty traps.</p>
+			<label class="check"><input type="checkbox" id="incHousing"> Include Housing Support Income</label>
+			<p class="hint">Defaults on for renters. It replaces the Accommodation Supplement, which owner-occupiers rarely receive.</p>
+			<label class="check"><input type="checkbox" id="deferLVT"> Defer the Land Value Tax <span class="hint" style="margin:0">(superannuitants may defer until sale)</span></label>
+			<label class="check"><input type="checkbox" id="incACC" checked> Charge the ACC earners&rsquo; levy in both systems</label>
+		</fieldset>
+	</form>
+
+	<main>
+		<section class="panel verdict">
+			<div class="verdict-main">
+				<p class="verdict-label">Change in annual disposable income</p>
+				<p class="hero-number" id="heroNum">&ndash;</p>
+				<p class="verdict-sub" id="heroSub">&nbsp;</p>
+			</div>
+			<p class="warn" id="warnBenefit" hidden></p>
+			<div class="verdict-aside">
+				<div>
+					<p class="stat-k">Now</p>
+					<p class="stat-v" id="statNow">&ndash;</p>
+				</div>
+				<div>
+					<p class="stat-k">Tax Reset</p>
+					<p class="stat-v" id="statTop">&ndash;</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="panel block">
+			<h2>Line by line</h2>
+			<p class="block-note">Annual figures. Money coming in is positive, tax and levies are negative. The bottom line is what is left to spend.</p>
+			<div class="tablescroll">
+				<table id="ledger">
+					<thead>
+						<tr>
+							<th scope="col">Item</th>
+							<th scope="col"><span class="swatch sw-a"></span>Current system</th>
+							<th scope="col"><span class="swatch sw-b"></span>Tax Reset</th>
+							<th scope="col">Change</th>
+						</tr>
+					</thead>
+					<tbody id="ledgerBody"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="panel block" id="savingsBlock">
+			<h2>What lands in your retirement account</h2>
+			<p class="block-note">Saving is not spending, so it sits outside the ledger above &mdash; but it is not lost either. The Tax Reset takes more out of your pay and puts considerably more away, because nothing is taxed on the way in.</p>
+			<div class="tablescroll">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Item</th>
+							<th scope="col"><span class="swatch sw-a"></span>Current system</th>
+							<th scope="col"><span class="swatch sw-b"></span>Tax Reset</th>
+							<th scope="col">Change</th>
+						</tr>
+					</thead>
+					<tbody id="savingsBody"></tbody>
+				</table>
+			</div>
+			<details>
+				<summary>Why the two schemes are not like for like</summary>
+				<div class="notes">
+					<ul>
+						<li><strong>Tax on the way in.</strong> Today your own contribution comes out of pay you have already paid income tax on, and your employer&rsquo;s share is docked ESCT before it lands &mdash; a flat 10.5% to 39% depending on which band your total remuneration falls in, with thresholds at $16,800, $57,600, $84,000 and $216,000. Under KiwiSaver 2.0 the whole 12% is exempt from income tax, so your own contribution comes off your taxable income and the employer share arrives untouched. That exemption is why the Tax Reset column shows less income tax as well as more saving.</li>
+						<li><strong>You cannot get at it.</strong> KiwiSaver 2.0 cannot be withdrawn for a first home deposit or for hardship, unlike the scheme you are in now. TOP proposes bank lending against the balance for first home buyers instead. If you were counting on your KiwiSaver for a deposit, that is a real cost this table cannot show.</li>
+						<li><strong>It is partly replacing your pension.</strong> Compulsory saving is not a bonus sitting alongside NZ Super &mdash; TOP is transitioning away from pay-as-you-go National Superannuation towards this fund. Judge the balance against the pension it is intended to substitute for, not on top of it.</li>
+						<li><strong>Tax on the way out is unstated.</strong> The policy exempts contributions and, over twenty years, fund earnings. It does not say how withdrawals are treated. If they are taxed, some of the gain shown here is deferred rather than granted.</li>
+						<li><strong>Simplifications.</strong> Both partners are assumed to contribute at the same rate. The ESCT band uses this year&rsquo;s pay rather than last year&rsquo;s, which is what the rules actually specify. Government contributions, the $521 member tax credit and any voluntary top-ups are excluded from both columns. Employers must contribute 3.5% from 1 April 2026 and are not obliged to match you above that.</li>
+					</ul>
+				</div>
+			</details>
+		</section>
+
+		<section class="panel block">
+			<h2>Does the gain survive contact with prices?</h2>
+			<p class="block-note">The ledger above is nominal. It assumes every price in the economy stays exactly where it is while $19,400 lands in every adult&rsquo;s account. Here is how little movement it takes to undo that.</p>
+
+			<div class="rc-grid">
+				<div class="rc-cell">
+					<p class="rc-k">Break-even price rise</p>
+					<p class="rc-v" id="rcBreakeven">&ndash;</p>
+					<p class="rc-note" id="rcBreakevenNote">The rise in your cost of living that would cancel the entire gain.</p>
+				</div>
+				<div class="rc-cell">
+					<p class="rc-k">Real change at your assumption</p>
+					<p class="rc-v" id="rcReal">&ndash;</p>
+					<p class="rc-note" id="rcRealNote">&nbsp;</p>
+				</div>
+				<div class="rc-cell">
+					<p class="rc-k">Land holding that breaks you even</p>
+					<p class="rc-v" id="rcBreakLand">&ndash;</p>
+					<p class="rc-note" id="rcBreakLandNote">&nbsp;</p>
+				</div>
+				<div class="rc-cell">
+					<p class="rc-k">Effect on your land value</p>
+					<p class="rc-v" id="rcLand">&ndash;</p>
+					<p class="rc-note" id="rcLandNote">&nbsp;</p>
+				</div>
+			</div>
+
+			<div class="slider-wrap">
+				<label for="priceRise">Assume prices and rents rise by</label>
+				<input type="range" id="priceRise" min="0" max="10" step="0.25" value="1">
+				<span class="slider-val" id="priceRiseVal">1.00%</span>
+				<div class="anchors">
+					<button type="button" class="anchor" data-rise="0">0% &mdash; theory</button>
+					<button type="button" class="anchor" data-rise="0.1">0.1% &mdash; Kenya study</button>
+					<button type="button" class="anchor" data-rise="2">2% &mdash; partial rent capture</button>
+					<button type="button" class="anchor" data-rise="5">5% &mdash; heavy capture</button>
+					<button type="button" class="anchor" id="anchorBreakeven">Set to break-even</button>
+				</div>
+			</div>
+
+			<details>
+				<summary>What the evidence actually says &mdash; and where it runs out</summary>
+				<div class="notes">
+					<p><strong>The case that prices barely move.</strong> This package is tax financed, not printed. The Land Value Tax takes roughly what the Citizen&rsquo;s Income pays out, so there is no net injection of money into the economy &mdash; it is a transfer from landholders to everyone. General inflation is driven by money creation and supply shocks, and a revenue-neutral transfer is neither. The strongest direct evidence is <a href="https://onlinelibrary.wiley.com/doi/full/10.3982/ECTA17945">Egger, Haushofer, Miguel, Niehaus and Walker (Econometrica, 2022)</a>, who randomised cash transfers worth over 15% of local GDP across 653 Kenyan villages and measured a local multiplier around 2.4 with minimal price inflation. Supply responded instead of prices.</p>
+					<p><strong>The case that they do.</strong> That study is rural Kenya, where local supply of goods is elastic and markets are competitive. Neither is true of the things a New Zealand household actually spends on. Housing supply here is constrained by consenting and construction capacity; groceries, electricity, banking and building materials are all concentrated markets, and a concentrated market passes a demand increase into price rather than volume. The housing subsidy literature is the closest analogue and it is genuinely mixed: <a href="https://www.sciencedirect.com/science/article/abs/pii/S1051137723000359">Gibbons and Manning</a> put up to two-thirds of a UK benefit cut on landlords, while Finnish work finds around 90% landing on tenants, and Vir&eacute;n estimates 30&ndash;50% of housing allowance shifting into rents. On New Zealand&rsquo;s own Accommodation Supplement, <a href="https://www.rnz.co.nz/news/political/521348/is-2b-accommodation-supplement-just-lining-landlord-pockets">Treasury has said it holds no specific research</a>, and Motu found a regional rent link in 2018 that had weakened by 2022.</p>
+					<p><strong>Where the proof runs out.</strong> There is no evidence at this scale. Every UBI trial is either small and randomised &mdash; which by design prevents prices from responding, so it cannot answer this question at all &mdash; or much smaller per person, like Alaska&rsquo;s dividend, or confounded, like Iran&rsquo;s 2010 transfer. Nothing tests $19,400 a head, nationwide, in a high-income economy with concentrated retail and inelastic housing. Anyone who tells you the price response is a settled question is overselling.</p>
+					<p><strong>An asymmetry worth noting.</strong> The two halves are not equally well grounded. Land value taxation has the stronger theory: land supply is fixed, so the tax cannot be avoided by producing less land, which is why it capitalises into the price rather than being passed to tenants. But even here the measurement disagrees &mdash; the Danish Economic Council found full capitalisation into house prices, while <a href="https://ckwroblewski.github.io/research/LVT_draft.pdf">Nielsson, Wroblewski and Yding (2024)</a> estimate a precise zero and read the incidence as shared with tenants.</p>
+				</div>
+			</details>
+
+			<details>
+				<summary>How the three figures above are worked out</summary>
+				<div class="notes">
+					<ul>
+						<li><strong>Break-even.</strong> Your Tax Reset disposable income divided by your current disposable income, minus one. A price rise of that size leaves your purchasing power exactly where it started.</li>
+						<li><strong>Real change.</strong> Tax Reset disposable income deflated by the assumed price rise, compared against today. It applies the rise to your whole spend, which overstates it if part of your budget is a fixed mortgage and understates it if you rent in a tight market.</li>
+						<li><strong>Land value.</strong> A permanent annual tax of <em>t</em> on land capitalises into the price: value settles at <em>r</em> &divide; (<em>r</em> + <em>t</em>) of what it was, where <em>r</em> is the discount rate. At 1.75% urban and a 5% discount rate that is a fall of about 26%; at a 4% discount rate 30%, at 6% about 23%. Rural land at 0.5% falls about 9%. Be aware this runs harder than TOP&rsquo;s own forecast: on a house where land is 70% of the value, a 26% land fall is about 18% off the property, against the 10&ndash;15% TOP projects. Reconciling the two needs a higher discount rate or less than full capitalisation, and the Danish evidence cited above splits on exactly that question. Treat this as the pessimistic end of a contested range. It is also paper wealth rather than cash flow &mdash; it bites if you borrow against the house, downsize or sell, far less if you simply keep living in it.</li>
+					</ul>
+				</div>
+			</details>
+		</section>
+
+		<section class="panel block">
+			<h2>Where you sit on the curve</h2>
+			<p class="block-note">Disposable income as <em>your</em> earnings vary, holding everything else &mdash; your partner&rsquo;s income, children, land &mdash; fixed. The marker is you. Note the household totals in the ledger above will be higher than this axis if your partner also earns.</p>
+			<div class="legend">
+				<span><span class="swatch sw-a"></span>Current system</span>
+				<span><span class="swatch sw-b"></span>Tax Reset</span>
+			</div>
+			<div class="chartbox" id="chartBox">
+				<svg id="chart" viewBox="0 0 760 380" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Disposable income by gross earnings under both systems</title></svg>
+				<div class="tip" id="tip"></div>
+			</div>
+			<details>
+				<summary>Show as a table</summary>
+				<div class="tablescroll">
+					<table id="curveTable">
+						<thead><tr><th scope="col">Gross earnings</th><th scope="col">Current</th><th scope="col">Tax Reset</th><th scope="col">Change</th></tr></thead>
+						<tbody id="curveBody"></tbody>
+					</table>
+				</div>
+			</details>
+		</section>
+
+		<section class="panel block">
+			<h2>What each system is</h2>
+			<div class="tablescroll">
+				<table>
+					<thead><tr><th scope="col">&nbsp;</th><th scope="col">Current 2026&ndash;27</th><th scope="col">TOP Tax Reset</th></tr></thead>
+					<tbody>
+						<tr><td>Income tax</td><td>10.5 / 17.5 / 30 / 33 / 39%</td><td>28 / 34 / 39%</td></tr>
+						<tr class="sub"><td>Thresholds</td><td>15.6k / 53.5k / 78.1k / 180k</td><td>50k / 200k</td></tr>
+						<tr><td>Universal payment</td><td>None</td><td>$19,400 per adult, tax free</td></tr>
+						<tr><td>Land</td><td>Council rates only</td><td>1.75% urban, 0.5% rural, on land value</td></tr>
+						<tr><td>Family support</td><td>Working for Families</td><td>Child Support Income by age</td></tr>
+						<tr><td>Retirement</td><td>NZ Super, pay-as-you-go</td><td>Citizen&rsquo;s Income + top-up, KiwiSaver 2.0 at 12%</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<details open>
+				<summary>Rates, thresholds and the judgement calls behind this calculator</summary>
+				<div class="notes">
+					<p><strong>Current system, 2026&ndash;27.</strong></p>
+					<ul>
+						<li>Income tax: 10.5% to $15,600, 17.5% to $53,500, 30% to $78,100, 33% to $180,000, 39% above.</li>
+						<li>ACC earners&rsquo; levy 1.75% on earnings up to $156,641, charged on wages and self-employed income only, not on NZ Super or benefits.</li>
+						<li>Independent Earner Tax Credit: $520 between $24,000 and $66,000, reducing 13c per dollar to nil at $70,000. Applied only when there is no Working for Families, benefit or NZ Super in the household.</li>
+						<li>Working for Families: Family Tax Credit $7,921 eldest and $6,454 each other child; In-Work Tax Credit $7,670 for up to three children plus $780 each beyond that, which since the 2020 removal of the hours test needs only some paid work and no main benefit; Best Start $4,041. Family Tax Credit and In-Work Tax Credit reduce by 27.5c per dollar of family income over $44,900. Best Start reduces by 21c per dollar over $79,000 &mdash; applied here from year one, matching the rule for babies born on or after 1 April 2026. If your child was born before that date their first year is not income tested, so this model understates your current entitlement by up to $4,041.</li>
+						<li>NZ Super is modelled at the after-tax M rates from 1 April 2026 &mdash; $1,110.30 a fortnight single living alone, $854.08 each for a qualifying couple &mdash; grossed up through the tax brackets so it can be taxed alongside other income. The living-alone rate is the highest single rate; a single person sharing a household receives less, so this model flatters the current system for them. The gross-up assumes Super is your only income when the published net rate was set, which is how the M code works.</li>
+					</ul>
+					<p><strong>Tax Reset.</strong></p>
+					<ul>
+						<li>Citizen&rsquo;s Income $19,400 per adult aged 18 and over, tax free and <strong>never abated</strong> &mdash; there is no top-end taper and no high-income cutoff. Asked whether this hands millionaires money, TOP&rsquo;s own answer is &ldquo;By itself? Yes&rdquo;, with the Land Value Tax intended as the clawback instead.</li>
+						<li>That clawback does not come from the tax scale. Above $200,000 both systems charge 39% at the margin, so the extra income tax the Tax Reset collects <em>stops growing</em> and sits at a flat $7,922 no matter how high the income goes &mdash; identical for someone on $250,000 and someone on $5 million. It peaks at $8,922 around $180,000, where the current 39% threshold bites before TOP&rsquo;s $200,000 one. So a very high earner keeps roughly $11,478 of the Citizen&rsquo;s Income, and only starts losing once they hold more than about $656,000 of urban land, or $2.3 million rural.</li>
+						<li>Income tax 28% to $50,000, 34% to $200,000, 39% above. No tax-free threshold &mdash; the Citizen&rsquo;s Income does that job instead.</li>
+						<li>Child Support Income, tax free, by the child&rsquo;s age: first year $18,250 for the first child and $17,250 for each other; years two and three $13,750 and $12,750; years four to eighteen $7,750 and $6,750.</li>
+						<li>Sole parent allowance $9,500. Disability allowance $6,000. Superannuitant top-up $10,000 single or $5,250 for a couple. Housing Support Income averaging $10,500 for families and $6,500 for singles and couples &mdash; the policy sets this by regional housing cost, so treat it as an average, not your number.</li>
+						<li>The supplementary supports above reduce by 10c per extra dollar of household income, by default pooled and abated once. The Citizen&rsquo;s Income itself never abates.</li>
+						<li>Land Value Tax 1.75% urban or 0.5% rural on unimproved land value, with exemptions for M&#257;ori communal land, conservation land, government and social housing, and deferral available to superannuitants and farmers.</li>
+						<li>Renters pay no Land Value Tax directly here. TOP argues landlords cannot pass it on because land supply is fixed and expects land prices to fall 10&ndash;15%; critics disagree. If you think some of it reaches your rent, that cost is not in this model.</li>
+						<li>The policy says nothing about changing the ACC levy or GST, so the levy is charged identically in both columns and GST is ignored in both.</li>
+					</ul>
+					<p><strong>Left out on purpose.</strong> Student loan repayments, ACC levies other than the earners&rsquo; levy, council rates, GST, trust and company tax, and the 2026&ndash;27 temporary In-Work Tax Credit boost are all excluded from both columns. KiwiSaver <em>is</em> modelled &mdash; it can be switched off in the panel &mdash; and its own caveats are set out in the retirement section above.</p>
+					<p><strong>Sources.</strong> <a href="https://www.ird.govt.nz/income-tax/income-tax-for-individuals/individual-tax-credits/independent-earner-tax-credit-ietc">Inland Revenue</a> for current rates and credits, <a href="https://cdn.opportunity.org.nz/documents/policy/tax-reset-policy.pdf">TOP&rsquo;s Tax Reset policy document</a> for the proposal, and <a href="https://www.deloitte.com/nz/en/services/tax/perspectives/election-tax-policies-part-one.html">Deloitte&rsquo;s election tax alert</a> for cross-checking.</p>
+				</div>
+			</details>
+
+			<p class="disclaimer">This is a modelling tool for comparing two published policy settings, not tax advice, and it cannot see your actual circumstances. The Tax Reset is an election proposal &mdash; several parts of it, particularly the housing support amount and the point where supports start to abate, are not pinned down in the policy document and are estimated here.</p>
+		</section>
+	</main>
+</div>
+</div>
+
+<script>
+"use strict";
+
+const CURRENT_BRACKETS = [[15600,.105],[53500,.175],[78100,.30],[180000,.33],[Infinity,.39]];
+const TOP_BRACKETS     = [[50000,.28],[200000,.34],[Infinity,.39]];
+
+const ACC_RATE = .0175, ACC_CAP = 156641;
+const IETC_MAX = 520, IETC_FLOOR = 24000, IETC_ABATE_FROM = 66000, IETC_ABATE_RATE = .13;
+
+const FTC_FIRST = 7921, FTC_OTHER = 6454;
+const IWTC_BASE = 7670, IWTC_EXTRA = 780;
+const BEST_START = 4041;
+const WFF_THRESHOLD = 44900, WFF_ABATE = .275;
+const BS_THRESHOLD = 79000, BS_ABATE = .21;
+
+/* NZ Super after-tax M rates from 1 April 2026, grossed up through the current brackets. */
+const SUPER_NET_SINGLE = 1110.30 * 26;
+const SUPER_NET_EACH_COUPLE = 854.08 * 26;
+
+const CITIZENS_INCOME = 19400;
+const CHILD_SUPPORT = {
+	under1:{first:18250, other:17250},
+	age1to3:{first:13750, other:12750},
+	age4plus:{first:7750, other:6750}
+};
+const SOLE_PARENT = 9500, DISABILITY = 6000;
+const SUPER_TOPUP_SINGLE = 10000, SUPER_TOPUP_COUPLE = 5250;
+const HOUSING_FAMILY = 10500, HOUSING_OTHER = 6500;
+const SUPPORT_ABATE_RATE = .10;
+const LVT_URBAN = .0175, LVT_RURAL = .005;
+
+/* ESCT is a flat rate chosen by band, not a progressive scale. */
+const ESCT_BANDS = [[16800, .105], [57600, .175], [84000, .30], [216000, .33], [Infinity, .39]];
+
+function esctRate(remuneration){
+	for (const [ceiling, rate] of ESCT_BANDS){
+		if (remuneration <= ceiling) return rate;
+	}
+	return .39;
+}
+
+function taxOn(income, brackets){
+	let tax = 0, last = 0;
+	for (const [ceiling, rate] of brackets){
+		if (income <= last) break;
+		tax += (Math.min(income, ceiling) - last) * rate;
+		last = ceiling;
+	}
+	return tax;
+}
+
+/* Invert the current brackets to find the gross income that nets a known after-tax amount. */
+function grossUp(net){
+	let low = net, high = net * 2.5 + 1000;
+	for (let i = 0; i < 60; i++){
+		const mid = (low + high) / 2;
+		if (mid - taxOn(mid, CURRENT_BRACKETS) < net){ low = mid; } else { high = mid; }
+	}
+	return (low + high) / 2;
+}
+
+function abate(amount, income, threshold, rate){
+	return Math.max(0, amount - Math.max(0, income - threshold) * rate);
+}
+
+function readInputs(){
+	const num = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+	const on  = id => document.getElementById(id).checked;
+	const hasPartner = on("hasPartner");
+	return {
+		income: num("income"),
+		partnerIncome: hasPartner ? num("partnerIncome") : 0,
+		hasPartner,
+		kidsA: num("kidsA"), kidsB: num("kidsB"), kidsC: num("kidsC"),
+		isSuper: on("isSuper"), isDisabled: on("isDisabled"),
+		tenure: document.getElementById("tenure").value,
+		landValue: document.getElementById("tenure").value === "rent" ? 0 : num("landValue"),
+		landZone: document.getElementById("landZone").value,
+		otherBenefits: num("otherBenefits"),
+		abateStart: Number(document.getElementById("abateStart").value),
+		abateMode: document.getElementById("abateMode").value,
+		ksOn: on("ksOn"),
+		ksNowYou: Number(document.getElementById("ksNowYou").value) / 100,
+		ksNowBoss: Number(document.getElementById("ksNowBoss").value) / 100,
+		ksTop: Number(document.getElementById("ksTop").value) / 100,
+		incHousing: on("incHousing"), deferLVT: on("deferLVT"), incACC: on("incACC")
+	};
+}
+
+function currentSystem(state, earned){
+	const adults = state.hasPartner ? 2 : 1;
+	const kids = state.kidsA + state.kidsB + state.kidsC;
+	const householdEarned = earned + state.partnerIncome;
+
+	let superGross = 0;
+	if (state.isSuper){
+		superGross = state.hasPartner
+			? grossUp(SUPER_NET_EACH_COUPLE) * adults
+			: grossUp(SUPER_NET_SINGLE);
+	}
+
+	const taxableYou = earned + (state.isSuper ? superGross / adults : 0);
+	const taxablePartner = state.partnerIncome + (state.isSuper && state.hasPartner ? superGross / adults : 0);
+	const incomeTax = taxOn(taxableYou, CURRENT_BRACKETS) + (state.hasPartner ? taxOn(taxablePartner, CURRENT_BRACKETS) : 0);
+
+	const acc = state.incACC
+		? (Math.min(earned, ACC_CAP) + Math.min(state.partnerIncome, ACC_CAP)) * ACC_RATE
+		: 0;
+
+	const onBenefit = state.otherBenefits > 0;
+	const familyIncome = householdEarned + superGross + state.otherBenefits;
+
+	let wff = 0;
+	if (kids > 0){
+		let core = FTC_FIRST + (kids - 1) * FTC_OTHER;
+		if (householdEarned > 0 && !onBenefit){
+			core += IWTC_BASE + Math.max(0, kids - 3) * IWTC_EXTRA;
+		}
+		wff += abate(core, familyIncome, WFF_THRESHOLD, WFF_ABATE);
+		/* Income tested from year one for births on or after 1 April 2026, not just years 2-3. */
+		wff += abate((state.kidsA + state.kidsB) * BEST_START, familyIncome, BS_THRESHOLD, BS_ABATE);
+	}
+
+	const ietcEligible = kids === 0 && !state.isSuper && !onBenefit;
+	let ietc = 0;
+	if (ietcEligible){
+		const claim = who => who >= IETC_FLOOR && who < 70000
+			? abate(IETC_MAX, who, IETC_ABATE_FROM, IETC_ABATE_RATE) : 0;
+		ietc = claim(earned) + (state.hasPartner ? claim(state.partnerIncome) : 0);
+	}
+
+	/* Employee contributions come out of after-tax pay today, so they never touch taxable income. */
+	let ksYou = 0, ksBoss = 0, esct = 0;
+	if (state.ksOn){
+		const perPerson = who => {
+			const mine = who * state.ksNowYou;
+			const theirs = state.ksNowYou > 0 ? who * state.ksNowBoss : 0;
+			return { mine, theirs, tax: theirs * esctRate(who + theirs) };
+		};
+		const you = perPerson(earned);
+		ksYou = you.mine; ksBoss = you.theirs; esct = you.tax;
+		if (state.hasPartner){
+			const them = perPerson(state.partnerIncome);
+			ksYou += them.mine; ksBoss += them.theirs; esct += them.tax;
+		}
+	}
+
+	/* Round every line once, then derive the total from the rounded parts so the column adds up on screen. */
+	const parts = {
+		earned: Math.round(householdEarned),
+		superGross: Math.round(superGross),
+		benefits: Math.round(state.otherBenefits),
+		incomeTax: Math.round(incomeTax),
+		acc: Math.round(acc),
+		ietc: Math.round(ietc),
+		wff: Math.round(wff),
+		ksYou: Math.round(ksYou),
+		ksBoss: Math.round(ksBoss),
+		esct: Math.round(esct)
+	};
+	parts.ksIn = parts.ksYou + parts.ksBoss - parts.esct;
+	parts.net = parts.earned + parts.superGross + parts.benefits - parts.incomeTax -
+		parts.acc + parts.ietc + parts.wff - parts.ksYou;
+	return parts;
+}
+
+function topSystem(state, earned){
+	const adults = state.hasPartner ? 2 : 1;
+	const kids = state.kidsA + state.kidsB + state.kidsC;
+	const householdEarned = earned + state.partnerIncome;
+
+	/* KiwiSaver 2.0 contributions are exempt from income tax, so they come off the taxable base. */
+	const ksRate = state.ksOn ? state.ksTop : 0;
+	const ksYou = earned * ksRate + (state.hasPartner ? state.partnerIncome * ksRate : 0);
+	const ksBoss = ksYou;
+
+	const incomeTax = taxOn(earned * (1 - ksRate), TOP_BRACKETS) +
+		(state.hasPartner ? taxOn(state.partnerIncome * (1 - ksRate), TOP_BRACKETS) : 0);
+	const acc = state.incACC
+		? (Math.min(earned, ACC_CAP) + Math.min(state.partnerIncome, ACC_CAP)) * ACC_RATE
+		: 0;
+
+	const citizens = CITIZENS_INCOME * adults;
+
+	/* The highest-value child takes the "first child" rate; the rest take the subsequent rate. */
+	let childRaw = 0;
+	const bands = [
+		{count: state.kidsA, rates: CHILD_SUPPORT.under1},
+		{count: state.kidsB, rates: CHILD_SUPPORT.age1to3},
+		{count: state.kidsC, rates: CHILD_SUPPORT.age4plus}
+	];
+	let firstClaimed = false;
+	for (const band of bands){
+		if (band.count === 0) continue;
+		if (!firstClaimed){
+			childRaw += band.rates.first + (band.count - 1) * band.rates.other;
+			firstClaimed = true;
+		} else {
+			childRaw += band.count * band.rates.other;
+		}
+	}
+
+	const soleParentRaw = (!state.hasPartner && kids > 0) ? SOLE_PARENT : 0;
+	const disabilityRaw = state.isDisabled ? DISABILITY : 0;
+	const superTopupRaw = state.isSuper ? (state.hasPartner ? SUPER_TOPUP_COUPLE : SUPER_TOPUP_SINGLE) : 0;
+	const housingRaw = state.incHousing ? (kids > 0 ? HOUSING_FAMILY : HOUSING_OTHER) : 0;
+
+	let cut;
+	if (state.abateMode === "each"){
+		cut = amount => abate(amount, householdEarned, state.abateStart, SUPPORT_ABATE_RATE);
+	} else {
+		/* One abatement across the pooled supports, then shared back pro rata so each line stays readable. */
+		const pool = childRaw + soleParentRaw + disabilityRaw + superTopupRaw + housingRaw;
+		const kept = pool > 0 ? abate(pool, householdEarned, state.abateStart, SUPPORT_ABATE_RATE) / pool : 0;
+		cut = amount => amount * kept;
+	}
+	const child = cut(childRaw), soleParent = cut(soleParentRaw);
+	const disability = cut(disabilityRaw), superTopup = cut(superTopupRaw), housing = cut(housingRaw);
+
+	const lvtRate = state.landZone === "rural" ? LVT_RURAL : LVT_URBAN;
+	const lvtFull = state.landValue * lvtRate;
+	const lvt = state.deferLVT ? 0 : lvtFull;
+
+	const parts = {
+		earned: Math.round(householdEarned),
+		incomeTax: Math.round(incomeTax),
+		acc: Math.round(acc),
+		citizens: Math.round(citizens),
+		child: Math.round(child),
+		soleParent: Math.round(soleParent),
+		disability: Math.round(disability),
+		superTopup: Math.round(superTopup),
+		housing: Math.round(housing),
+		lvt: Math.round(lvt),
+		lvtFull: Math.round(lvtFull),
+		ksYou: Math.round(ksYou),
+		ksBoss: Math.round(ksBoss),
+		esct: 0
+	};
+	parts.ksIn = parts.ksYou + parts.ksBoss;
+	parts.net = parts.earned - parts.incomeTax - parts.acc + parts.citizens + parts.child +
+		parts.soleParent + parts.disability + parts.superTopup + parts.housing - parts.lvt - parts.ksYou;
+	return parts;
+}
+
+const money = value => (value < 0 ? "−$" : "$") + Math.round(Math.abs(value)).toLocaleString("en-NZ");
+const signed = value => (value > 0 ? "+$" : value < 0 ? "−$" : "$") + Math.round(Math.abs(value)).toLocaleString("en-NZ");
+
+function cell(value, kind){
+	if (Math.abs(value) < 0.5) return '<td class="zero">&mdash;</td>';
+	if (kind === "delta"){
+		return '<td class="delta ' + (value > 0 ? "up" : "down") + '">' + signed(value) + "</td>";
+	}
+	return "<td>" + money(value) + "</td>";
+}
+
+function ledgerRow(label, currentValue, topValue, options){
+	const opts = options || {};
+	if (!opts.always && Math.abs(currentValue) < 0.5 && Math.abs(topValue) < 0.5) return "";
+	const classes = [];
+	if (opts.sub) classes.push("sub");
+	if (opts.total) classes.push("total");
+	return "<tr" + (classes.length ? ' class="' + classes.join(" ") + '"' : "") + ">" +
+		"<td>" + label + "</td>" + cell(currentValue) + cell(topValue) +
+		cell(topValue - currentValue, "delta") + "</tr>";
+}
+
+function render(){
+	const state = readInputs();
+	document.getElementById("partnerWrap").hidden = !state.hasPartner;
+	document.getElementById("landWrap").hidden = state.tenure === "rent";
+
+	const now = currentSystem(state, state.income);
+	const top = topSystem(state, state.income);
+	const delta = top.net - now.net;
+
+	const hero = document.getElementById("heroNum");
+	hero.textContent = signed(delta) + " a year";
+	hero.className = "hero-number " + (delta >= 0 ? "up" : "down");
+	document.getElementById("heroSub").textContent =
+		signed(delta / 26) + " a fortnight " + (delta >= 0 ? "better off" : "worse off") +
+		" — a " + (Math.abs(delta / (now.net || 1) * 100)).toFixed(1) + "% change in what you have to spend.";
+	document.getElementById("statNow").textContent = money(now.net);
+	document.getElementById("statTop").textContent = money(top.net);
+
+	/* The single biggest way this tool can mislead: a low earner who has not entered the benefit they'd actually get. */
+	const householdEarned = state.income + state.partnerIncome;
+	const warn = document.getElementById("warnBenefit");
+	const messages = [];
+	if (householdEarned < 25000 && state.otherBenefits === 0 && !state.isSuper){
+		messages.push("<strong>This comparison is almost certainly overstated.</strong> On earnings this low you would normally be receiving a main benefit now, but the benefits field is set to $0, so the current-system column shows nothing coming in. Jobseeker Support is about $19,400 a year &mdash; TOP set the Citizen&rsquo;s Income at exactly that figure &mdash; so entering your real payments will move the two columns much closer together.");
+	}
+	if (state.isSuper && state.hasPartner){
+		messages.push("<strong>A gap in TOP&rsquo;s own guarantee.</strong> The policy says no-one relying on NZ Super will receive less. For a qualifying couple the Citizen&rsquo;s Income and top-up come to $44,050 against $44,412 of Super today &mdash; about $362 a year short before any other income is counted. A single person is $532 ahead on the same comparison.");
+	}
+	warn.hidden = messages.length === 0;
+	warn.innerHTML = messages.join("</p><p class='warn-more'>");
+
+	let html = "";
+	html += '<tr class="grouphead"><td colspan="4">Money in</td></tr>';
+	html += ledgerRow("Gross earnings", now.earned, top.earned, {always:true});
+	html += ledgerRow("NZ Super (gross)", now.superGross, 0);
+	html += ledgerRow("Citizen&rsquo;s Income", 0, top.citizens);
+	html += ledgerRow("Benefits &amp; supplements", now.benefits, 0);
+	html += ledgerRow("Working for Families", now.wff, 0);
+	html += ledgerRow("Child Support Income", 0, top.child);
+	html += ledgerRow("Sole parent allowance", 0, top.soleParent);
+	html += ledgerRow("Disability allowance", 0, top.disability);
+	html += ledgerRow("Superannuitant top-up", 0, top.superTopup);
+	html += ledgerRow("Housing Support Income", 0, top.housing);
+	html += ledgerRow("Independent Earner Tax Credit", now.ietc, 0);
+
+	html += '<tr class="grouphead"><td colspan="4">Money out</td></tr>';
+	html += ledgerRow("Income tax", -now.incomeTax, -top.incomeTax, {always:true});
+	html += ledgerRow("ACC earners&rsquo; levy", -now.acc, -top.acc);
+	html += ledgerRow("Land Value Tax", 0, -top.lvt, {always: top.lvtFull > 0});
+	if (state.deferLVT && top.lvtFull > 0){
+		html += '<tr class="sub"><td>Deferred against the property</td><td class="zero">&mdash;</td><td>' +
+			money(top.lvtFull) + '</td><td class="zero">&mdash;</td></tr>';
+	}
+
+	html += ledgerRow("KiwiSaver, your share", -now.ksYou, -top.ksYou);
+
+	html += '<tr class="spacer"><td colspan="4"></td></tr>';
+	html += ledgerRow("Left to spend", now.net, top.net, {always:true, total:true});
+	document.getElementById("ledgerBody").innerHTML = html;
+
+	const savings = document.getElementById("savingsBlock");
+	savings.hidden = !state.ksOn;
+	if (state.ksOn){
+		let saved = "";
+		saved += ledgerRow("Your contribution", now.ksYou, top.ksYou, {always:true});
+		saved += ledgerRow("Employer contribution", now.ksBoss, top.ksBoss, {always:true});
+		saved += ledgerRow("Less ESCT on the employer share", -now.esct, -top.esct, {always:true, sub:true});
+		saved += '<tr class="spacer"><td colspan="4"></td></tr>';
+		saved += ledgerRow("Into your account", now.ksIn, top.ksIn, {always:true, total:true});
+		saved += '<tr class="spacer"><td colspan="4"></td></tr>';
+		saved += ledgerRow("Spending money plus saving", now.net + now.ksIn, top.net + top.ksIn, {always:true, total:true});
+		document.getElementById("savingsBody").innerHTML = saved;
+	}
+
+	realityCheck(state, now.net, top.net, top);
+	drawChart(state, now.net, top.net);
+}
+
+const LAND_DISCOUNT_RATE = .05;
+
+function realityCheck(state, nowNet, topNet, topParts){
+	const beEl = document.getElementById("rcBreakeven");
+	const beNote = document.getElementById("rcBreakevenNote");
+	const breakEven = nowNet > 0 ? (topNet / nowNet - 1) * 100 : NaN;
+	if (!isFinite(breakEven)){
+		beEl.textContent = "n/a";
+		beEl.className = "rc-v";
+		beNote.textContent = "You have nothing to spend under the current system as entered, so there is no baseline to erode. Enter the payments you actually receive.";
+	} else if (breakEven < 0){
+		beEl.textContent = "−" + Math.abs(breakEven).toFixed(1) + "%";
+		beEl.className = "rc-v down";
+		beNote.textContent = "You start behind, so no price movement is needed to leave you worse off.";
+	} else {
+		beEl.textContent = breakEven.toFixed(1) + "%";
+		beEl.className = "rc-v up";
+		beNote.textContent = "Prices rising more than this leave you worse off in real terms, whatever the ledger says.";
+	}
+
+	const rise = Number(document.getElementById("priceRise").value);
+	document.getElementById("priceRiseVal").textContent = rise.toFixed(2) + "%";
+	const realTop = topNet / (1 + rise / 100);
+	const realDelta = realTop - nowNet;
+	const realEl = document.getElementById("rcReal");
+	realEl.textContent = signed(realDelta);
+	realEl.className = "rc-v " + (realDelta >= 0 ? "up" : "down");
+	document.getElementById("rcRealNote").textContent =
+		"At a " + rise.toFixed(2) + "% rise, your " + signed(topNet - nowNet) +
+		" is worth " + signed(realDelta) + " in today's prices.";
+
+	/* The Citizen's Income never abates, so land is the only thing that can claw it back. */
+	const lvtRateBE = state.landZone === "rural" ? LVT_RURAL : LVT_URBAN;
+	const gainBeforeLVT = topNet + topParts.lvt - nowNet;
+	const breakLandEl = document.getElementById("rcBreakLand");
+	const breakLandNote = document.getElementById("rcBreakLandNote");
+	if (gainBeforeLVT > 0){
+		const breakLand = gainBeforeLVT / lvtRateBE;
+		breakLandEl.textContent = money(breakLand);
+		breakLandEl.className = "rc-v";
+		breakLandNote.textContent = "Own more " + (state.landZone === "rural" ? "rural" : "urban") +
+			" land than this and the Land Value Tax outweighs everything you gain. You have entered " +
+			money(state.landValue) + ".";
+	} else {
+		breakLandEl.textContent = "None";
+		breakLandEl.className = "rc-v down";
+		breakLandNote.textContent = "You are behind before the Land Value Tax is even charged, so no land holding makes this work for you.";
+	}
+
+	const landEl = document.getElementById("rcLand");
+	const landNote = document.getElementById("rcLandNote");
+	const lvtRate = state.landZone === "rural" ? LVT_RURAL : LVT_URBAN;
+	if (state.landValue > 0){
+		const retained = LAND_DISCOUNT_RATE / (LAND_DISCOUNT_RATE + lvtRate);
+		const drop = state.landValue * (1 - retained);
+		landEl.textContent = money(-drop);
+		landEl.className = "rc-v down";
+		landNote.textContent = "About " + ((1 - retained) * 100).toFixed(0) +
+			"% off your land value as the tax capitalises into the price. Paper wealth, not cash flow.";
+	} else {
+		landEl.textContent = "None";
+		landEl.className = "rc-v";
+		landNote.textContent = "You own no land, so the tax cannot capitalise against you. The open question for renters is how much of it reaches rents.";
+	}
+}
+
+/* ---------- chart ---------- */
+const W = 760, H = 380, PAD = {t:16, r:22, b:44, l:74};
+let curve = [];
+
+function buildCurve(state){
+	const maxIncome = Math.max(220000, Math.ceil(state.income * 1.35 / 20000) * 20000);
+	const points = [];
+	for (let i = 0; i <= 110; i++){
+		const gross = maxIncome * i / 110;
+		points.push({
+			gross,
+			now: currentSystem(state, gross).net,
+			top: topSystem(state, gross).net
+		});
+	}
+	return points;
+}
+
+function niceTicks(max){
+	/* A zero or non-finite step would spin the grid loops forever. */
+	if (!(max > 0) || !isFinite(max)) return 1;
+	const step = Math.pow(10, Math.floor(Math.log10(max / 4)));
+	for (const mult of [1, 2, 2.5, 5, 10]){
+		if (max / (step * mult) <= 5) return step * mult;
+	}
+	return step * 10;
+}
+
+function drawChart(state, nowNet, topNet){
+	curve = buildCurve(state);
+	const maxX = curve[curve.length - 1].gross;
+	const maxY = Math.max(...curve.map(p => Math.max(p.now, p.top))) * 1.06;
+	const minY = Math.min(0, ...curve.map(p => Math.min(p.now, p.top)));
+
+	const plotW = W - PAD.l - PAD.r, plotH = H - PAD.t - PAD.b;
+	const sx = value => PAD.l + value / maxX * plotW;
+	const sy = value => PAD.t + plotH - (value - minY) / (maxY - minY) * plotH;
+
+	const path = key => curve.map((p, i) => (i ? "L" : "M") + sx(p.gross).toFixed(1) + " " + sy(p[key]).toFixed(1)).join(" ");
+
+	const yStep = niceTicks(maxY - minY);
+	let grid = "";
+	for (let value = Math.ceil(minY / yStep) * yStep; value <= maxY; value += yStep){
+		const y = sy(value).toFixed(1);
+		grid += '<line x1="' + PAD.l + '" x2="' + (W - PAD.r) + '" y1="' + y + '" y2="' + y +
+			'" stroke="var(--rule)" stroke-width="1"/>' +
+			'<text x="' + (PAD.l - 12) + '" y="' + y + '" text-anchor="end" dominant-baseline="middle" ' +
+			'fill="var(--muted)" font-size="11.5" font-family="var(--num)">$' + (value / 1000).toFixed(0) + 'k</text>';
+	}
+
+	const xStep = niceTicks(maxX);
+	for (let value = 0; value <= maxX + 1; value += xStep){
+		const x = sx(value).toFixed(1);
+		grid += '<text x="' + x + '" y="' + (H - PAD.b + 20) + '" text-anchor="middle" fill="var(--muted)" ' +
+			'font-size="11.5" font-family="var(--num)">$' + (value / 1000).toFixed(0) + 'k</text>';
+	}
+
+	const markX = sx(Math.min(state.income, maxX));
+	const marker =
+		'<line x1="' + markX + '" x2="' + markX + '" y1="' + PAD.t + '" y2="' + (H - PAD.b) +
+		'" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>' +
+		'<circle cx="' + markX + '" cy="' + sy(nowNet) + '" r="5.5" fill="var(--series-a)" stroke="var(--surface)" stroke-width="2"/>' +
+		'<circle cx="' + markX + '" cy="' + sy(topNet) + '" r="5.5" fill="var(--series-b)" stroke="var(--surface)" stroke-width="2"/>';
+
+	document.getElementById("chart").innerHTML =
+		'<title id="chartTitle">Disposable income by gross earnings under both systems</title>' +
+		grid +
+		'<line x1="' + PAD.l + '" x2="' + (W - PAD.r) + '" y1="' + (H - PAD.b) + '" y2="' + (H - PAD.b) + '" stroke="var(--rule)" stroke-width="1.5"/>' +
+		'<path d="' + path("now") + '" fill="none" stroke="var(--series-a)" stroke-width="2" stroke-linejoin="round"/>' +
+		'<path d="' + path("top") + '" fill="none" stroke="var(--series-b)" stroke-width="2" stroke-linejoin="round"/>' +
+		marker +
+		'<text x="' + (PAD.l - 12) + '" y="' + (PAD.t - 4) + '" text-anchor="end" fill="var(--muted)" font-size="11">left to spend</text>' +
+		'<rect id="hitzone" x="' + PAD.l + '" y="' + PAD.t + '" width="' + plotW + '" height="' + plotH + '" fill="transparent"/>';
+
+	document.getElementById("chart").__scale = {sx, sy, maxX};
+	fillCurveTable(maxX);
+}
+
+function fillCurveTable(maxX){
+	const step = maxX / 10;
+	let html = "";
+	for (let i = 0; i <= 10; i++){
+		const target = step * i;
+		const point = curve.reduce((best, p) => Math.abs(p.gross - target) < Math.abs(best.gross - target) ? p : best);
+		const change = point.top - point.now;
+		html += "<tr><td>" + money(point.gross) + "</td><td>" + money(point.now) + "</td><td>" + money(point.top) +
+			'</td><td class="delta ' + (change >= 0 ? "up" : "down") + '">' + signed(change) + "</td></tr>";
+	}
+	document.getElementById("curveBody").innerHTML = html;
+}
+
+const chartBox = document.getElementById("chartBox");
+const tip = document.getElementById("tip");
+
+function moveTip(event){
+	const svg = document.getElementById("chart");
+	const scale = svg.__scale;
+	if (!scale || !curve.length) return;
+	const box = svg.getBoundingClientRect();
+	const svgX = (event.clientX - box.left) / box.width * W;
+	const gross = Math.max(0, Math.min(scale.maxX, (svgX - PAD.l) / (W - PAD.l - PAD.r) * scale.maxX));
+	const point = curve.reduce((best, p) => Math.abs(p.gross - gross) < Math.abs(best.gross - gross) ? p : best);
+	const change = point.top - point.now;
+
+	tip.innerHTML =
+		'<p class="tip-h">You earn ' + money(point.gross) + "</p>" +
+		'<p class="tip-r"><span><span class="swatch sw-a"></span>Current</span><b>' + money(point.now) + "</b></p>" +
+		'<p class="tip-r"><span><span class="swatch sw-b"></span>Tax Reset</span><b>' + money(point.top) + "</b></p>" +
+		'<p class="tip-r"><span>Change</span><b class="delta ' + (change >= 0 ? "up" : "down") + '">' + signed(change) + "</b></p>";
+	tip.classList.add("on");
+
+	const boxRect = chartBox.getBoundingClientRect();
+	const left = event.clientX - boxRect.left + 16;
+	tip.style.left = Math.min(left, boxRect.width - tip.offsetWidth - 4) + "px";
+	tip.style.top = Math.max(0, event.clientY - boxRect.top - tip.offsetHeight - 12) + "px";
+}
+
+chartBox.addEventListener("pointermove", moveTip);
+chartBox.addEventListener("pointerleave", () => tip.classList.remove("on"));
+
+/* Housing Support tracks tenure until the reader overrides it themselves. */
+const housingBox = document.getElementById("incHousing");
+let housingTouched = false;
+housingBox.addEventListener("change", () => { housingTouched = true; });
+document.getElementById("tenure").addEventListener("change", event => {
+	if (!housingTouched){ housingBox.checked = event.target.value === "rent"; }
+});
+housingBox.checked = document.getElementById("tenure").value === "rent";
+
+/* Superannuitants may defer the whole Land Value Tax until sale, so default to that when age is ticked. */
+const deferBox = document.getElementById("deferLVT");
+let deferTouched = false;
+deferBox.addEventListener("change", () => { deferTouched = true; });
+document.getElementById("isSuper").addEventListener("change", event => {
+	if (!deferTouched){ deferBox.checked = event.target.checked; }
+});
+
+const priceRise = document.getElementById("priceRise");
+priceRise.addEventListener("input", render);
+document.querySelectorAll(".anchor[data-rise]").forEach(button => {
+	button.addEventListener("click", () => { priceRise.value = button.dataset.rise; render(); });
+});
+document.getElementById("anchorBreakeven").addEventListener("click", () => {
+	const state = readInputs();
+	const nowNet = currentSystem(state, state.income).net;
+	const topNet = topSystem(state, state.income).net;
+	const breakEven = nowNet > 0 ? (topNet / nowNet - 1) * 100 : 0;
+	priceRise.value = Math.max(0, Math.min(10, breakEven)).toFixed(2);
+	render();
+});
+
+document.getElementById("form").addEventListener("input", render);
+document.getElementById("form").addEventListener("change", render);
+render();
+</script>
+
+</body>
+</html>
